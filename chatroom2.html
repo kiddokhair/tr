@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>client irc</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+<style>
+* {margin:0;padding:0;border:0;}html,body {height:100%;width:100%;overflow:hidden;background:#09700d;font-family:Arial, Sans-Serif;-webkit-overflow-scrolling: touch;}@media only screen and (min-device-width : 320px) and (max-device-width : 600px) {body {-webkit-text-size-adjust: none;}}.loading{position: absolute;margin: auto;top: 0;right: 0;bottom: 0;left: 0;width: 100px;height: 100px;font-weight:bold;font-size:18px;}i.fa{font-size:20px;}.vmsg-button,.vmsg-popup{font-family:Helvetica,sans-serif}.vmsg-backdrop{position:fixed;left:0;right:0;top:0;bottom:0;display:flex;background:rgba(0,0,0,.7);align-items:center;justify-content:center}.vmsg-popup{box-sizing:border-box;width:250px;padding:10px;border-radius:4px;background:#e4e1e5;box-shadow:1px 1px 4px 0 rgba(59,26,84,.6);display:flex;flex-direction:column;justify-content:center;font-size:14px;line-height:1.4;color:#0a0a0a}.vmsg-progress{width:40%;margin:0 auto;display:flex;justify-content:space-between}.vmsg-progress-dot{width:15px;height:15px;border-radius:50%;animation:vmsg-progress 1s linear infinite}.vmsg-progress-dot:nth-child(2){animation-delay:-.8s}.vmsg-progress-dot:nth-child(3){animation-delay:-.6s}@keyframes vmsg-progress{0%,100%,60%{background:0 0}30%{background:#9e85ad}}.vmsg-button,.vmsg-slider{padding:0;outline:0;background:0 0}.vmsg-error{font-weight:700;text-align:center}.vmsg-record-row{display:flex;justify-content:space-between}.vmsg-button{min-width:40px;line-height:30px;border:1px solid #ccc;cursor:pointer;user-select:none}.vmsg-button:disabled{cursor:default;color:#999}.vmsg-button:not(:disabled):hover{border-color:#9e85ad}.vmsg-button::-moz-focus-inner{border:0}.vmsg-record-button{font-size:30px;color:red}.vmsg-stop-button{font-size:25px;color:#000}.vmsg-save-button{font-size:25px;color:#090}.vmsg-timer{line-height:32px;font-weight:700;color:#333;cursor:pointer;user-select:none}.vmsg-slider-wrapper{position:relative;margin-top:3px;display:none}.vmsg-slider-wrapper::after{position:absolute;left:0;right:0;top:0;bottom:0;line-height:14px;text-align:center;color:#999;pointer-events:none}.vmsg-pitch-slider-wrapper::after{content:"pitch"}.vmsg-gain-slider-wrapper::after{content:"gain"}.vmsg-slider{display:block;width:100%;height:16px;margin:0;-webkit-appearance:none}.vmsg-slider::-moz-focus-outer{border:0}.vmsg-slider::-webkit-slider-runnable-track{box-sizing:border-box;height:16px;background:0 0;border:1px solid #ccc}.vmsg-slider::-moz-range-track{box-sizing:border-box;height:16px;background:0 0;border:1px solid #ccc}.vmsg-slider::-ms-track{box-sizing:border-box;height:16px;background:0 0;border:1px solid #ccc}.vmsg-slider::-webkit-slider-thumb{width:39px;height:14px;background:#ccc;cursor:pointer;-webkit-appearance:none}.vmsg-slider::-moz-range-thumb{width:40px;height:14px;background:#ccc;border:none;border-radius:0;cursor:pointer}.vmsg-slider::-ms-thumb{width:39px;height:14px;background:#ccc;cursor:pointer}.vmsg-slider::-webkit-slider-thumb:hover{background:#999}.vmsg-slider::-moz-range-thumb:hover{background:#999}.vmsg-slider::-ms-thumb:hover{background:#999}.vmsg-slider::-ms-tooltip{display:none}#tabsUL {scrollbar-width: thin;scrollbar-color: #E8E8E8 transparent;}#tabsUL::-webkit-scrollbar {width: 11px;}#tabsUL::-webkit-scrollbar-track {background: transparent;}#tabsUL::-webkit-scrollbar-thumb {background-color: #E8E8E8;border-radius: 15px;border: none;}#player{background:#1c1f26;position:fixed;display:none;bottom:0;top:inherit;left:50%;margin-left:-170px;width:340px;height:70px;z-index:1000}#play{transition:all .3s ease 0s;float:left;border:2px solid #fff;border-radius:50%;cursor:pointer;height:36px;width:36px;line-height:50px;text-align:center;margin-right:0;position:relative;color:#fff;display:inline-block;margin:15px 5px 0}#contentR{margin:24px 5px 0;display:inline-block}#selectContent{margin:20px 0 0;display:inline-block;float:right}#radioSelect{outline:0;cursor:pointer;display:inline-block;position:relative;padding:5px;font:normal 14px Arial,Sans-Serif;color:#000;margin-right:25px;border:1px solid #ccc}#closeRadio{position:absolute;top:2px;right:2px;z-index:1001;cursor:pointer}
+</style>
+</head>
+<body onload="init()">
+<noscript>Enable Javascript to chat!</noscript>
+<script src="chatcia.js?v=1"></script>
+<script src="settings2.js?v=30"></script>
+<script type="text/javascript" src="languages.js"></script>
+<div id="player">
+<div id="closeRadio"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="mdi-close-circle" fill="#fff" width="24" height="24" viewBox="0 0 24 24"><path d="M12,2C17.53,2 22,6.47 22,12C22,17.53 17.53,22 12,22C6.47,22 2,17.53 2,12C2,6.47 6.47,2 12,2M15.59,7L12,10.59L8.41,7L7,8.41L10.59,12L7,15.59L8.41,17L12,13.41L15.59,17L17,15.59L13.41,12L17,8.41L15.59,7Z" /></svg></div>
+<span id="play" type="button" value="Play" style="cursor:pointer"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="mdi-play" width="36" height="36" fill="#fff" viewBox="0 0 24 24"><path d="M8,5.14V19.14L19,12.14L8,5.14Z" /></svg></span>
+<div id="contentR">
+<span id="volButton" style="cursor:pointer"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="mdi-volume-source" width="24" height="24" fill="#fff" viewBox="0 0 24 24"><path d="M3 9V15H7L12 20V4L7 9H3M16 15H14V9H16V15M20 19H18V5H20V19Z" /></svg></span>
+<span class="slidecontainer"><input id="volume" type="range" min="0" class="slider" max="10" value="5" style="height:26px;width:65px"/></span>
+</div>
+<div id="selectContent">
+<select onChange="changeRadio(this)" id="radioSelect">
+<option value="http://stream.zeno.fm/bc1xq9y8u68uv">A4m Radio</option>
+</select>
+</div>
+</div>
+</body>
+
+</html>
